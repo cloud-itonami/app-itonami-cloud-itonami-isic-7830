@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-7830
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.payrollprocessingadministration.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-7830")
+  (:iri-base "https://itonami.cloud/ns/payroll-processing-administration#")
+
+  (class :payroll-processing-administration/PayrollRun
+    (:extends [:kotoba/Resource])
+    (:implements [:payroll-processing-administration/DomainGovernedArtifact])
+    (:primary-key :payroll-processing-administration/runId)
+    (:required [:payroll-processing-administration/runId :payroll-processing-administration/periodStart :payroll-processing-administration/periodEnd :payroll-processing-administration/grossTotal :payroll-processing-administration/netTotal :payroll-processing-administration/status :payroll-processing-administration/employerId])
+    (:invariant "The processor computes gross-to-net and drafts filings but never determines hire/fire/discipline or benefits eligibility.")
+    (:meaning "Sealed LLM advisor that normalizes payroll runs and drafts filings; operates under the PayrollGovernor and never makes employment decisions."))
+
+  (class :payroll-processing-administration/EmployerEntity
+    (:extends [:kotoba/Resource])
+    (:implements [:payroll-processing-administration/DomainGovernedArtifact])
+    (:primary-key :payroll-processing-administration/employerId)
+    (:required [:payroll-processing-administration/employerId :payroll-processing-administration/legalName :payroll-processing-administration/jurisdiction :payroll-processing-administration/einNumber :payroll-processing-administration/isActive :payroll-processing-administration/registeredAt])
+    (:invariant "Every computation and filing must pass all three policy gates before execution; the governor can reject but never override the processor's o")
+    (:meaning "Independent governance layer wrapping the PayrollProcessor-LLM, enforcing tax-withholding-calculation-gate, filing-deadline-gate, and source"))
+
+  (class :payroll-processing-administration/WithholdingRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:payroll-processing-administration/DomainGovernedArtifact])
+    (:primary-key :payroll-processing-administration/withholdingId)
+    (:required [:payroll-processing-administration/withholdingId :payroll-processing-administration/taxType :payroll-processing-administration/amount :payroll-processing-administration/rate :payroll-processing-administration/gatePassed :payroll-processing-administration/computedAt :payroll-processing-administration/runId])
+    (:invariant "No disclosure or ledger entry may be created without a valid source-provenance reference linking to its origin.")
+    (:meaning "Policy gate that validates the provenance chain of all data and model outputs before they enter the audit ledger or are served as disclosure"))
+
+  (class :payroll-processing-administration/StatutoryFiling
+    (:extends [:kotoba/Resource])
+    (:implements [:payroll-processing-administration/DomainGovernedArtifact])
+    (:primary-key :payroll-processing-administration/filingId)
+    (:required [:payroll-processing-administration/filingId :payroll-processing-administration/formType :payroll-processing-administration/deadline :payroll-processing-administration/submittedAt :payroll-processing-administration/deadlineGatePassed :payroll-processing-administration/status :payroll-processing-administration/runId])
+    (:invariant "A filing cannot be submitted if the current time exceeds the statutory deadline minus a safety buffer.")
+    (:meaning "Policy gate that ensures statutory filings are submitted within regulatory deadlines, blocking submissions that would violate timing require"))
+
+  (class :payroll-processing-administration/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:payroll-processing-administration/DomainGovernedArtifact])
+    (:primary-key :payroll-processing-administration/entryId)
+    (:required [:payroll-processing-administration/entryId :payroll-processing-administration/eventType :payroll-processing-administration/actorId :payroll-processing-administration/sourceProvenance :payroll-processing-administration/occurredAt :payroll-processing-administration/immutable :payroll-processing-administration/runId])
+    (:invariant "No withholding record may be included in an approved payroll run unless its calculation passed this gate.")
+    (:meaning "Policy gate that validates withholding calculations against current tax tables and jurisdictional rules before approving a payroll run."))
+
+  (class :payroll-processing-administration/GovernedDisclosure
+    (:extends [:kotoba/Resource])
+    (:implements [:payroll-processing-administration/DomainGovernedArtifact])
+    (:primary-key :payroll-processing-administration/disclosureId)
+    (:required [:payroll-processing-administration/disclosureId :payroll-processing-administration/disclosureType :payroll-processing-administration/servedAt :payroll-processing-administration/scope :payroll-processing-administration/sourceProvenanceGatePassed :payroll-processing-administration/acknowledged :payroll-processing-administration/employerId])
+    (:invariant "Entries are strictly append-only; no entry may be modified or deleted after creation.")
+    (:meaning "Append-only immutable ledger recording every governed action, computation, and disclosure event for full traceability and compliance."))
+
+  (relation :payroll-processing-administration/employerPayrollRuns
+    (:from :payroll-processing-administration/EmployerEntity)
+    (:to :payroll-processing-administration/PayrollRun)
+    (:foreign-key :payroll-processing-administration/employerId))
+
+  (relation :payroll-processing-administration/payrollRunWithholdings
+    (:from :payroll-processing-administration/PayrollRun)
+    (:to :payroll-processing-administration/WithholdingRecord)
+    (:foreign-key :payroll-processing-administration/runId))
+
+  (relation :payroll-processing-administration/payrollRunFilings
+    (:from :payroll-processing-administration/PayrollRun)
+    (:to :payroll-processing-administration/StatutoryFiling)
+    (:foreign-key :payroll-processing-administration/runId))
+
+  (relation :payroll-processing-administration/employerDisclosures
+    (:from :payroll-processing-administration/EmployerEntity)
+    (:to :payroll-processing-administration/GovernedDisclosure)
+    (:foreign-key :payroll-processing-administration/employerId))
+
+  (relation :payroll-processing-administration/auditLedgerEntries
+    (:from :payroll-processing-administration/PayrollRun)
+    (:to :payroll-processing-administration/AuditLedgerEntry)
+    (:foreign-key :payroll-processing-administration/runId))
+
+  (action :payroll-processing-administration/compute-payroll-run
+    (:target :payroll-processing-administration/PayrollRun)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates a new payroll run for a given employer and period, computing gross-to-net with all withholdings through the PayrollProcessor-LLM sealed advisor."))
+
+  (action :payroll-processing-administration/approve-payroll-run
+    (:target :payroll-processing-administration/PayrollRun)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transitions a computed payroll run to approved status after the PayrollGovernor validates all policy gates (tax-withholding-calculation-gate, filing-deadline-gate, source-provenanc"))
+
+  (action :payroll-processing-administration/submit-statutory-filing
+    (:target :payroll-processing-administration/StatutoryFiling)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submits a statutory filing to the relevant government authority, gated by the filing-deadline-gate policy to ensure timely submission."))
+
+  (action :payroll-processing-administration/serve-governed-disclosure
+    (:target :payroll-processing-administration/GovernedDisclosure)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Serves payroll data to the employer as a governed disclosure, ensuring source-provenance-gate validation and confirming no employment or benefits-eligibility decision is made."))
+
+  (action :payroll-processing-administration/record-audit-entry
+    (:target :payroll-processing-administration/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends an immutable entry to the audit ledger capturing the event, actor, and source provenance for full traceability."))
+
+)

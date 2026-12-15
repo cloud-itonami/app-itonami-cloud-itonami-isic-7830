@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-783-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic7830",
+  "ontologySha256": "bd1f07d945bea97036f53e5e1b60ced9f4d94c8c361ce6010eff2e32c01721ab",
+  "ontologyMetadataSha256": "180d3c8016157c7ac466d217e2adab4cfe81a56a1939a44209b36e68a404cc13",
+  "sdkTreeSha256": "d751143272bf77a6f6a5a5cbe4ecc575ce675d69adebbfaee4e81ac914950a2b",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "c018b51185459f4a5ef401a1ab7dbdf41404af56e62812d067d71803c9f8c34f"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "a3b47e16228e8c47b81c863933f1bd4d27cb042c0c34b01bc62383a361c0918e"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "f3bf4b2e1fbfd44e90acbef4d845adf0a8a864e90c884ce10a895b4eeeb1c6ee"
+    },
+    {
+      "path": "sdk/ontology/actions/approvePayrollRun.ts",
+      "sha256": "4954c746ea8841c9909f0ab43dccf4b906d9584eb47099c8d309b2ad3b679274"
+    },
+    {
+      "path": "sdk/ontology/actions/computePayrollRun.ts",
+      "sha256": "e79dc1ec31f085b45eb53b62a184b8f55bb106c468a77a98c4839d14ca439ccd"
+    },
+    {
+      "path": "sdk/ontology/actions/recordAuditEntry.ts",
+      "sha256": "7bad6d75dc5edbc159b0e298da17d7724240b7d1f6ccab1e269b570588f2b856"
+    },
+    {
+      "path": "sdk/ontology/actions/serveGovernedDisclosure.ts",
+      "sha256": "b03425d560f04afdd0dc0266e6674c5eb10eee12ab6bfc1729e6bb973c87cc79"
+    },
+    {
+      "path": "sdk/ontology/actions/submitStatutoryFiling.ts",
+      "sha256": "a55641cb41ac22aa936fb1bae53bc2fb507c5b4eb1cc1b85226280edc16960a7"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "9e798f9c0ce8a357a75471147bde8a4f362f835e59bacb6f422744356a2ee7d9"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "d9847141988bfecc63be5a7abb4916c0740141b7797614dad537e64f058c8ff0"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditLedgerEntry.ts",
+      "sha256": "45eb0c4143e45a05be9031629a1c81f16f93eebc93e24b6f5992e9c243c077bc"
+    },
+    {
+      "path": "sdk/ontology/objects/EmployerEntity.ts",
+      "sha256": "1b31306f9345110b8fa1535a7bc94b698f90e7273f7d676831586d19272600b3"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernedDisclosure.ts",
+      "sha256": "fc2035a798eb9d61b4e020bac803c52eed95ef3301cb3cef6062f6557dcc9eec"
+    },
+    {
+      "path": "sdk/ontology/objects/PayrollRun.ts",
+      "sha256": "736937217a9b3649ce1abd8319a75f6a127f93fdaa0cda74e7908b03bee3321f"
+    },
+    {
+      "path": "sdk/ontology/objects/StatutoryFiling.ts",
+      "sha256": "160d6e95797fbe08f1d8d83f6d19302b082556ca5f138d07b61d796f9efb4842"
+    },
+    {
+      "path": "sdk/ontology/objects/WithholdingRecord.ts",
+      "sha256": "5a36ad0930711a20d6cda47fa57d527338d1af8af0dbcfce1f9316b0938b0023"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
