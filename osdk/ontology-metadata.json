@@ -1,16 +1,43 @@
 {
   "actionTypes": {
-    "approve-payroll-run": {
-      "apiName": "approve-payroll-run",
-      "description": "Transitions a computed payroll run to approved status after the PayrollGovernor validates all policy gates (tax-withholding-calculation-gate, filing-deadline-gate, source-provenanc",
-      "displayName": "Approve Payroll Run",
+    "confirm-taxonomy-scheme": {
+      "apiName": "confirm-taxonomy-scheme",
+      "description": "Confirm ISIC-7830 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.",
+      "displayName": "Confirm Taxonomy Scheme",
       "operations": [
         {
-          "objectTypeApiName": "PayrollRun",
+          "objectTypeApiName": "Isic7830SchemeEntry",
           "type": "createObject"
         }
       ],
       "parameters": {
+        "canonicalParentScheme": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalParentScheme",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "codebookDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CodebookDigest",
+          "required": true,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -27,15 +54,6 @@
           "description": "",
           "displayName": "EgressPermitted",
           "required": true,
-          "typeClasses": []
-        },
-        "employerId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EmployerId",
-          "required": false,
           "typeClasses": []
         },
         "executionMode": {
@@ -100,58 +118,49 @@
             }
           }
         },
-        "grossTotal": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "GrossTotal",
-          "required": true,
-          "typeClasses": []
-        },
-        "netTotal": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "NetTotal",
-          "required": false,
-          "typeClasses": []
-        },
-        "periodEnd": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "PeriodEnd",
-          "required": true,
-          "typeClasses": []
-        },
-        "periodStart": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "PeriodStart",
-          "required": true,
-          "typeClasses": []
-        },
-        "runId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RunId",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
-        "status": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Status",
+          "displayName": "RepositoryAnchorId",
           "required": false,
+          "typeClasses": []
+        },
+        "revisionLabel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RevisionLabel",
+          "required": false,
+          "typeClasses": []
+        },
+        "schemeCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SchemeCode",
+          "required": true,
+          "typeClasses": []
+        },
+        "schemeEntryId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SchemeEntryId",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -173,26 +182,53 @@
           "typeClasses": []
         }
       },
-      "rid": "ri.action.approve-payroll-run",
+      "rid": "ri.action.confirm-taxonomy-scheme",
       "status": "ACTIVE"
     },
-    "compute-payroll-run": {
-      "apiName": "compute-payroll-run",
-      "description": "Initiates a new payroll run for a given employer and period, computing gross-to-net with all withholdings through the PayrollProcessor-LLM sealed advisor.",
-      "displayName": "Compute Payroll Run",
+    "record-crosswalk-edge": {
+      "apiName": "record-crosswalk-edge",
+      "description": "Record a verified crosswalk edge from ISIC-7830.",
+      "displayName": "Record Crosswalk Edge",
       "operations": [
         {
-          "objectTypeApiName": "PayrollRun",
+          "objectTypeApiName": "Isic7830CrosswalkEdge",
           "type": "createObject"
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "conceptNodeId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ConceptNodeId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "crosswalkEdgeId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CrosswalkEdgeId",
           "required": true,
           "typeClasses": []
         },
@@ -203,15 +239,6 @@
           "description": "",
           "displayName": "EgressPermitted",
           "required": true,
-          "typeClasses": []
-        },
-        "employerId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EmployerId",
-          "required": false,
           "typeClasses": []
         },
         "executionMode": {
@@ -276,58 +303,49 @@
             }
           }
         },
-        "grossTotal": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "GrossTotal",
-          "required": true,
-          "typeClasses": []
-        },
-        "netTotal": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "NetTotal",
-          "required": false,
-          "typeClasses": []
-        },
-        "periodEnd": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "PeriodEnd",
-          "required": true,
-          "typeClasses": []
-        },
-        "periodStart": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "PeriodStart",
-          "required": true,
-          "typeClasses": []
-        },
-        "runId": {
+        "mappingRelation": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RunId",
+          "displayName": "MappingRelation",
           "required": true,
           "typeClasses": []
         },
-        "status": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Status",
+          "displayName": "OntologyVerificationState",
           "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "targetConceptCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TargetConceptCode",
+          "required": true,
+          "typeClasses": []
+        },
+        "targetSchemeCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TargetSchemeCode",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -349,26 +367,53 @@
           "typeClasses": []
         }
       },
-      "rid": "ri.action.compute-payroll-run",
+      "rid": "ri.action.record-crosswalk-edge",
       "status": "ACTIVE"
     },
-    "record-audit-entry": {
-      "apiName": "record-audit-entry",
-      "description": "Appends an immutable entry to the audit ledger capturing the event, actor, and source provenance for full traceability.",
-      "displayName": "Record Audit Ledger Entry",
+    "register-concept-node": {
+      "apiName": "register-concept-node",
+      "description": "Deterministically register a ISIC-7830 concept node from the official codebook.",
+      "displayName": "Register Concept Node",
       "operations": [
         {
-          "objectTypeApiName": "AuditLedgerEntry",
+          "objectTypeApiName": "Isic7830ConceptNode",
           "type": "createObject"
         }
       ],
       "parameters": {
-        "actorId": {
+        "canonicalLabel": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ActorId",
+          "displayName": "CanonicalLabel",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "classificationCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ClassificationCode",
+          "required": true,
+          "typeClasses": []
+        },
+        "conceptNodeId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ConceptNodeId",
           "required": true,
           "typeClasses": []
         },
@@ -387,24 +432,6 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entryId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntryId",
-          "required": true,
-          "typeClasses": []
-        },
-        "eventType": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EventType",
           "required": true,
           "typeClasses": []
         },
@@ -470,215 +497,48 @@
             }
           }
         },
-        "immutable": {
+        "hierarchyDepth": {
           "dataType": {
-            "type": "boolean"
+            "type": "integer"
           },
           "description": "",
-          "displayName": "Immutable",
+          "displayName": "HierarchyDepth",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "occurredAt": {
+        "parentConceptCode": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "OccurredAt",
+          "displayName": "ParentConceptCode",
           "required": false,
           "typeClasses": []
         },
-        "runId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RunId",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
-        "sourceProvenance": {
+        "schemeEntryId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SourceProvenance",
-          "required": true,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.record-audit-entry",
-      "status": "ACTIVE"
-    },
-    "serve-governed-disclosure": {
-      "apiName": "serve-governed-disclosure",
-      "description": "Serves payroll data to the employer as a governed disclosure, ensuring source-provenance-gate validation and confirming no employment or benefits-eligibility decision is made.",
-      "displayName": "Serve Governed Disclosure",
-      "operations": [
-        {
-          "objectTypeApiName": "GovernedDisclosure",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "acknowledged": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "Acknowledged",
-          "required": false,
-          "typeClasses": []
-        },
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "disclosureId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DisclosureId",
-          "required": true,
-          "typeClasses": []
-        },
-        "disclosureType": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DisclosureType",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "employerId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EmployerId",
-          "required": false,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "scope": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Scope",
-          "required": true,
-          "typeClasses": []
-        },
-        "servedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "ServedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "sourceProvenanceGatePassed": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "SourceProvenanceGatePassed",
+          "displayName": "SchemeEntryId",
           "required": false,
           "typeClasses": []
         },
@@ -701,299 +561,115 @@
           "typeClasses": []
         }
       },
-      "rid": "ri.action.serve-governed-disclosure",
-      "status": "ACTIVE"
-    },
-    "submit-statutory-filing": {
-      "apiName": "submit-statutory-filing",
-      "description": "Submits a statutory filing to the relevant government authority, gated by the filing-deadline-gate policy to ensure timely submission.",
-      "displayName": "Submit Statutory Filing",
-      "operations": [
-        {
-          "objectTypeApiName": "StatutoryFiling",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "deadline": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "Deadline",
-          "required": true,
-          "typeClasses": []
-        },
-        "deadlineGatePassed": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "DeadlineGatePassed",
-          "required": false,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "filingId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "FilingId",
-          "required": true,
-          "typeClasses": []
-        },
-        "formType": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "FormType",
-          "required": true,
-          "typeClasses": []
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "runId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "RunId",
-          "required": false,
-          "typeClasses": []
-        },
-        "status": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Status",
-          "required": false,
-          "typeClasses": []
-        },
-        "submittedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "SubmittedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.submit-statutory-filing",
+      "rid": "ri.action.register-concept-node",
       "status": "ACTIVE"
     }
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "True only when a reviewed egress rule allowed external traffic (Green-Cross default is egress-off).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "VALIDATE_ONLY or VALIDATE_AND_EXECUTE.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Governance status label of the artifact.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 of the last VALIDATE_ONLY result.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "west-manifest gov/DomainGovernedArtifact (governance-core a209aca5): Governance shell carried by every governed artifact: digest of the last validation, execution mode, whether egress was permitted, and governance status. Replaces the per-repo DomainGovernedArtifact copies.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "True only when a reviewed egress rule allowed external traffic (Green-Cross default is egress-off).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "VALIDATE_ONLY or VALIDATE_AND_EXECUTE.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Governance status label of the artifact.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 of the last VALIDATE_ONLY result.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
-    "AuditLedgerEntry": {
+    "Isic7830ConceptNode": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1002,35 +678,79 @@
       },
       "linkTypes": [
         {
-          "apiName": "payrollRun",
+          "apiName": "schemeEntry",
           "cardinality": "ONE",
-          "displayName": "payrollRun",
-          "foreignKeyPropertyApiName": "runId",
-          "linkTypeRid": "ri.PayrollRun.audit-ledger-entries.AuditLedgerEntry",
-          "objectTypeApiName": "PayrollRun",
+          "displayName": "schemeEntry",
+          "foreignKeyPropertyApiName": "schemeEntryId",
+          "linkTypeRid": "ri.Isic7830SchemeEntry.scheme-to-concept-nodes.Isic7830ConceptNode",
+          "objectTypeApiName": "Isic7830SchemeEntry",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "crosswalkEdges",
+          "cardinality": "MANY",
+          "displayName": "crosswalkEdges",
+          "linkTypeRid": "ri.Isic7830ConceptNode.concept-to-crosswalk-edges.Isic7830CrosswalkEdge",
+          "objectTypeApiName": "Isic7830CrosswalkEdge",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "AuditLedgerEntry",
+        "apiName": "Isic7830ConceptNode",
         "datasources": [],
-        "description": "An append-only immutable record in the audit ledger capturing every governed action, computation, and disclosure event.",
-        "displayName": "Audit Ledger Entry",
+        "description": "Deterministic classification node implementing oac.SangyoKeizaiBunrui.",
+        "displayName": "ISIC-7830 Concept Node",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "entryId",
+        "primaryKey": "conceptNodeId",
         "properties": {
-          "actorId": {
+          "canonicalLabel": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ActorId",
-            "rid": "ri.AuditLedgerEntry.actorId",
+            "displayName": "CanonicalLabel",
+            "rid": "ri.Isic7830ConceptNode.canonicalLabel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Isic7830ConceptNode.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "classificationCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ClassificationCode",
+            "rid": "ri.Isic7830ConceptNode.classificationCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "conceptNodeId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ConceptNodeId",
+            "rid": "ri.Isic7830ConceptNode.conceptNodeId",
             "status": {
               "type": "active"
             },
@@ -1042,7 +762,7 @@
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
-            "rid": "ri.AuditLedgerEntry.createdAt",
+            "rid": "ri.Isic7830ConceptNode.createdAt",
             "status": {
               "type": "active"
             },
@@ -1054,31 +774,7 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.AuditLedgerEntry.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "entryId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EntryId",
-            "rid": "ri.AuditLedgerEntry.entryId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "eventType": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EventType",
-            "rid": "ri.AuditLedgerEntry.eventType",
+            "rid": "ri.Isic7830ConceptNode.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -1090,7 +786,7 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.AuditLedgerEntry.executionMode",
+            "rid": "ri.Isic7830ConceptNode.executionMode",
             "status": {
               "type": "active"
             },
@@ -1102,55 +798,67 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.AuditLedgerEntry.governanceStatus",
+            "rid": "ri.Isic7830ConceptNode.governanceStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "immutable": {
+          "hierarchyDepth": {
             "dataType": {
-              "type": "boolean"
+              "type": "integer"
             },
-            "displayName": "Immutable",
-            "rid": "ri.AuditLedgerEntry.immutable",
+            "displayName": "HierarchyDepth",
+            "rid": "ri.Isic7830ConceptNode.hierarchyDepth",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "occurredAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "OccurredAt",
-            "rid": "ri.AuditLedgerEntry.occurredAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "runId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RunId",
-            "rid": "ri.AuditLedgerEntry.runId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Isic7830ConceptNode.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sourceProvenance": {
+          "parentConceptCode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SourceProvenance",
-            "rid": "ri.AuditLedgerEntry.sourceProvenance",
+            "displayName": "ParentConceptCode",
+            "rid": "ri.Isic7830ConceptNode.parentConceptCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Isic7830ConceptNode.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "schemeEntryId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SchemeEntryId",
+            "rid": "ri.Isic7830ConceptNode.schemeEntryId",
             "status": {
               "type": "active"
             },
@@ -1162,7 +870,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.AuditLedgerEntry.updatedAt",
+            "rid": "ri.Isic7830ConceptNode.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1174,7 +882,7 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.AuditLedgerEntry.validationDigest",
+            "rid": "ri.Isic7830ConceptNode.validationDigest",
             "status": {
               "type": "active"
             },
@@ -1182,16 +890,16 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.AuditLedgerEntry",
+        "rid": "ri.Isic7830ConceptNode",
         "status": "ACTIVE",
-        "titleProperty": "entryId"
+        "titleProperty": "conceptNodeId"
       },
       "sharedPropertyTypeMapping": {}
     },
-    "EmployerEntity": {
+    "Isic7830CrosswalkEdge": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1200,42 +908,71 @@
       },
       "linkTypes": [
         {
-          "apiName": "payrollRuns",
-          "cardinality": "MANY",
-          "displayName": "payrollRuns",
-          "linkTypeRid": "ri.EmployerEntity.employer-payroll-runs.PayrollRun",
-          "objectTypeApiName": "PayrollRun",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "governedDisclosures",
-          "cardinality": "MANY",
-          "displayName": "governedDisclosures",
-          "linkTypeRid": "ri.EmployerEntity.employer-disclosures.GovernedDisclosure",
-          "objectTypeApiName": "GovernedDisclosure",
+          "apiName": "sourceConcept",
+          "cardinality": "ONE",
+          "displayName": "sourceConcept",
+          "foreignKeyPropertyApiName": "conceptNodeId",
+          "linkTypeRid": "ri.Isic7830ConceptNode.concept-to-crosswalk-edges.Isic7830CrosswalkEdge",
+          "objectTypeApiName": "Isic7830ConceptNode",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "EmployerEntity",
+        "apiName": "Isic7830CrosswalkEdge",
         "datasources": [],
-        "description": "The legal employer who retains employment authority and benefits eligibility decisions; the payroll processor computes but never decides.",
-        "displayName": "Employer Entity",
+        "description": "Deterministic typed crosswalk link connecting ISIC-7830 concepts to external registries.",
+        "displayName": "ISIC-7830 Crosswalk Edge",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "employerId",
+        "primaryKey": "crosswalkEdgeId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Isic7830CrosswalkEdge.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "conceptNodeId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ConceptNodeId",
+            "rid": "ri.Isic7830CrosswalkEdge.conceptNodeId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
-            "rid": "ri.EmployerEntity.createdAt",
+            "rid": "ri.Isic7830CrosswalkEdge.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "crosswalkEdgeId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CrosswalkEdgeId",
+            "rid": "ri.Isic7830CrosswalkEdge.crosswalkEdgeId",
             "status": {
               "type": "active"
             },
@@ -1247,31 +984,7 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.EmployerEntity.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "einNumber": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EinNumber",
-            "rid": "ri.EmployerEntity.einNumber",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "employerId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EmployerId",
-            "rid": "ri.EmployerEntity.employerId",
+            "rid": "ri.Isic7830CrosswalkEdge.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -1283,7 +996,7 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.EmployerEntity.executionMode",
+            "rid": "ri.Isic7830CrosswalkEdge.executionMode",
             "status": {
               "type": "active"
             },
@@ -1295,55 +1008,67 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.EmployerEntity.governanceStatus",
+            "rid": "ri.Isic7830CrosswalkEdge.governanceStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsActive",
-            "rid": "ri.EmployerEntity.isActive",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "jurisdiction": {
+          "mappingRelation": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Jurisdiction",
-            "rid": "ri.EmployerEntity.jurisdiction",
+            "displayName": "MappingRelation",
+            "rid": "ri.Isic7830CrosswalkEdge.mappingRelation",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "legalName": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "LegalName",
-            "rid": "ri.EmployerEntity.legalName",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Isic7830CrosswalkEdge.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "registeredAt": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "RegisteredAt",
-            "rid": "ri.EmployerEntity.registeredAt",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Isic7830CrosswalkEdge.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "targetConceptCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TargetConceptCode",
+            "rid": "ri.Isic7830CrosswalkEdge.targetConceptCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "targetSchemeCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TargetSchemeCode",
+            "rid": "ri.Isic7830CrosswalkEdge.targetSchemeCode",
             "status": {
               "type": "active"
             },
@@ -1355,7 +1080,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.EmployerEntity.updatedAt",
+            "rid": "ri.Isic7830CrosswalkEdge.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1367,7 +1092,7 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.EmployerEntity.validationDigest",
+            "rid": "ri.Isic7830CrosswalkEdge.validationDigest",
             "status": {
               "type": "active"
             },
@@ -1375,16 +1100,16 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.EmployerEntity",
+        "rid": "ri.Isic7830CrosswalkEdge",
         "status": "ACTIVE",
-        "titleProperty": "employerId"
+        "titleProperty": "crosswalkEdgeId"
       },
       "sharedPropertyTypeMapping": {}
     },
-    "GovernedDisclosure": {
+    "Isic7830Receipt": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1393,35 +1118,35 @@
       },
       "linkTypes": [
         {
-          "apiName": "employer",
+          "apiName": "schemeEntry",
           "cardinality": "ONE",
-          "displayName": "employer",
-          "foreignKeyPropertyApiName": "employerId",
-          "linkTypeRid": "ri.EmployerEntity.employer-disclosures.GovernedDisclosure",
-          "objectTypeApiName": "EmployerEntity",
+          "displayName": "schemeEntry",
+          "foreignKeyPropertyApiName": "schemeEntryId",
+          "linkTypeRid": "ri.Isic7830SchemeEntry.scheme-to-receipts.Isic7830Receipt",
+          "objectTypeApiName": "Isic7830SchemeEntry",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "GovernedDisclosure",
+        "apiName": "Isic7830Receipt",
         "datasources": [],
-        "description": "A governed disclosure event serving payroll data to the employer, ensuring the processor never makes employment or benefits-eligibility decisions.",
-        "displayName": "Governed Disclosure",
+        "description": "Content-addressed CARv2 / B2 persistence receipt for ISIC-7830.",
+        "displayName": "ISIC-7830 Yataverse Receipt",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "disclosureId",
+        "primaryKey": "receiptId",
         "properties": {
-          "acknowledged": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "Acknowledged",
-            "rid": "ri.GovernedDisclosure.acknowledged",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Isic7830Receipt.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1433,31 +1158,7 @@
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
-            "rid": "ri.GovernedDisclosure.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "disclosureId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DisclosureId",
-            "rid": "ri.GovernedDisclosure.disclosureId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "disclosureType": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DisclosureType",
-            "rid": "ri.GovernedDisclosure.disclosureType",
+            "rid": "ri.Isic7830Receipt.createdAt",
             "status": {
               "type": "active"
             },
@@ -1469,19 +1170,7 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.GovernedDisclosure.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "employerId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EmployerId",
-            "rid": "ri.GovernedDisclosure.employerId",
+            "rid": "ri.Isic7830Receipt.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -1493,7 +1182,7 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.GovernedDisclosure.executionMode",
+            "rid": "ri.Isic7830Receipt.executionMode",
             "status": {
               "type": "active"
             },
@@ -1505,43 +1194,79 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.GovernedDisclosure.governanceStatus",
+            "rid": "ri.Isic7830Receipt.governanceStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "scope": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Scope",
-            "rid": "ri.GovernedDisclosure.scope",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Isic7830Receipt.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "servedAt": {
+          "receiptId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "ServedAt",
-            "rid": "ri.GovernedDisclosure.servedAt",
+            "displayName": "ReceiptId",
+            "rid": "ri.Isic7830Receipt.receiptId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sourceProvenanceGatePassed": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "SourceProvenanceGatePassed",
-            "rid": "ri.GovernedDisclosure.sourceProvenanceGatePassed",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Isic7830Receipt.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "rootCid": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RootCid",
+            "rid": "ri.Isic7830Receipt.rootCid",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "schemeEntryId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SchemeEntryId",
+            "rid": "ri.Isic7830Receipt.schemeEntryId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "storageBackend": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "StorageBackend",
+            "rid": "ri.Isic7830Receipt.storageBackend",
             "status": {
               "type": "active"
             },
@@ -1553,7 +1278,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.GovernedDisclosure.updatedAt",
+            "rid": "ri.Isic7830Receipt.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1565,7 +1290,19 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.GovernedDisclosure.validationDigest",
+            "rid": "ri.Isic7830Receipt.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verifiedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "VerifiedAt",
+            "rid": "ri.Isic7830Receipt.verifiedAt",
             "status": {
               "type": "active"
             },
@@ -1573,16 +1310,16 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.GovernedDisclosure",
+        "rid": "ri.Isic7830Receipt",
         "status": "ACTIVE",
-        "titleProperty": "disclosureId"
+        "titleProperty": "receiptId"
       },
       "sharedPropertyTypeMapping": {}
     },
-    "PayrollRun": {
+    "Isic7830SchemeEntry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1591,59 +1328,96 @@
       },
       "linkTypes": [
         {
-          "apiName": "employer",
+          "apiName": "conceptNodes",
+          "cardinality": "MANY",
+          "displayName": "conceptNodes",
+          "linkTypeRid": "ri.Isic7830SchemeEntry.scheme-to-concept-nodes.Isic7830ConceptNode",
+          "objectTypeApiName": "Isic7830ConceptNode",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "persistenceReceipts",
+          "cardinality": "MANY",
+          "displayName": "persistenceReceipts",
+          "linkTypeRid": "ri.Isic7830SchemeEntry.scheme-to-receipts.Isic7830Receipt",
+          "objectTypeApiName": "Isic7830Receipt",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
           "cardinality": "ONE",
-          "displayName": "employer",
-          "foreignKeyPropertyApiName": "employerId",
-          "linkTypeRid": "ri.EmployerEntity.employer-payroll-runs.PayrollRun",
-          "objectTypeApiName": "EmployerEntity",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.isic7830-to-repository-anchor.Isic7830SchemeEntry",
+          "objectTypeApiName": "gov.RepositoryAnchor",
           "status": "ACTIVE"
         },
         {
-          "apiName": "withholdingRecords",
-          "cardinality": "MANY",
-          "displayName": "withholdingRecords",
-          "linkTypeRid": "ri.PayrollRun.payroll-run-withholdings.WithholdingRecord",
-          "objectTypeApiName": "WithholdingRecord",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "statutoryFilings",
-          "cardinality": "MANY",
-          "displayName": "statutoryFilings",
-          "linkTypeRid": "ri.PayrollRun.payroll-run-filings.StatutoryFiling",
-          "objectTypeApiName": "StatutoryFiling",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "auditLedgerEntries",
-          "cardinality": "MANY",
-          "displayName": "auditLedgerEntries",
-          "linkTypeRid": "ri.PayrollRun.audit-ledger-entries.AuditLedgerEntry",
-          "objectTypeApiName": "AuditLedgerEntry",
+          "apiName": "canonicalScheme",
+          "cardinality": "ONE",
+          "displayName": "canonicalScheme",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.BunruiTaikeiScheme.isic7830-to-canonical-parent.Isic7830SchemeEntry",
+          "objectTypeApiName": "oac.BunruiTaikeiScheme",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "PayrollRun",
+        "apiName": "Isic7830SchemeEntry",
         "datasources": [],
-        "description": "A single payroll processing cycle (gross → withholding → net) executed by the payroll processor for a given period.",
-        "displayName": "Payroll Run",
+        "description": "Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (ISIC-7830).",
+        "displayName": "ISIC-7830 Scheme Entry",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "runId",
+        "primaryKey": "schemeEntryId",
         "properties": {
+          "canonicalParentScheme": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalParentScheme",
+            "rid": "ri.Isic7830SchemeEntry.canonicalParentScheme",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Isic7830SchemeEntry.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "codebookDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CodebookDigest",
+            "rid": "ri.Isic7830SchemeEntry.codebookDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
-            "rid": "ri.PayrollRun.createdAt",
+            "rid": "ri.Isic7830SchemeEntry.createdAt",
             "status": {
               "type": "active"
             },
@@ -1655,19 +1429,7 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.PayrollRun.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "employerId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EmployerId",
-            "rid": "ri.PayrollRun.employerId",
+            "rid": "ri.Isic7830SchemeEntry.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -1679,7 +1441,7 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.PayrollRun.executionMode",
+            "rid": "ri.Isic7830SchemeEntry.executionMode",
             "status": {
               "type": "active"
             },
@@ -1691,79 +1453,67 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.PayrollRun.governanceStatus",
+            "rid": "ri.Isic7830SchemeEntry.governanceStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "grossTotal": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "GrossTotal",
-            "rid": "ri.PayrollRun.grossTotal",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "netTotal": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "NetTotal",
-            "rid": "ri.PayrollRun.netTotal",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "periodEnd": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "PeriodEnd",
-            "rid": "ri.PayrollRun.periodEnd",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "periodStart": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "PeriodStart",
-            "rid": "ri.PayrollRun.periodStart",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "runId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RunId",
-            "rid": "ri.PayrollRun.runId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Isic7830SchemeEntry.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "status": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Status",
-            "rid": "ri.PayrollRun.status",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Isic7830SchemeEntry.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "revisionLabel": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RevisionLabel",
+            "rid": "ri.Isic7830SchemeEntry.revisionLabel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "schemeCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SchemeCode",
+            "rid": "ri.Isic7830SchemeEntry.schemeCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "schemeEntryId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SchemeEntryId",
+            "rid": "ri.Isic7830SchemeEntry.schemeEntryId",
             "status": {
               "type": "active"
             },
@@ -1775,7 +1525,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.PayrollRun.updatedAt",
+            "rid": "ri.Isic7830SchemeEntry.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1787,7 +1537,7 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.PayrollRun.validationDigest",
+            "rid": "ri.Isic7830SchemeEntry.validationDigest",
             "status": {
               "type": "active"
             },
@@ -1795,197 +1545,68 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.PayrollRun",
+        "rid": "ri.Isic7830SchemeEntry",
         "status": "ACTIVE",
-        "titleProperty": "runId"
+        "titleProperty": "schemeEntryId"
       },
       "sharedPropertyTypeMapping": {}
     },
-    "StatutoryFiling": {
+    "gov.RepositoryAnchor": {
       "implementsInterfaces": [],
-      "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
-          "actionTypes": {},
-          "links": {},
-          "properties": {},
-          "propertiesV2": {}
-        }
-      },
+      "implementsInterfaces2": {},
       "linkTypes": [
         {
-          "apiName": "payrollRun",
-          "cardinality": "ONE",
-          "displayName": "payrollRun",
-          "foreignKeyPropertyApiName": "runId",
-          "linkTypeRid": "ri.PayrollRun.payroll-run-filings.StatutoryFiling",
-          "objectTypeApiName": "PayrollRun",
+          "apiName": "isic7830GovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "isic7830GovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.isic7830-to-repository-anchor.Isic7830SchemeEntry",
+          "objectTypeApiName": "Isic7830SchemeEntry",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "StatutoryFiling",
+        "apiName": "gov.RepositoryAnchor",
         "datasources": [],
-        "description": "A government-mandated filing (e.g., W-2, 941, 1099) submitted by the payroll processor on behalf of the employer, gated by the filing-deadline-gate.",
-        "displayName": "Statutory Filing",
+        "displayName": "Repository Anchor",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "filingId",
+        "primaryKey": "repoId",
         "properties": {
-          "createdAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "CreatedAt",
-            "rid": "ri.StatutoryFiling.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "deadline": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "Deadline",
-            "rid": "ri.StatutoryFiling.deadline",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "deadlineGatePassed": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "DeadlineGatePassed",
-            "rid": "ri.StatutoryFiling.deadlineGatePassed",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "egressPermitted": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "EgressPermitted",
-            "rid": "ri.StatutoryFiling.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "executionMode": {
+          "org": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ExecutionMode",
-            "rid": "ri.StatutoryFiling.executionMode",
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "filingId": {
+          "repoId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "FilingId",
-            "rid": "ri.StatutoryFiling.filingId",
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "formType": {
+          "verificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "FormType",
-            "rid": "ri.StatutoryFiling.formType",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "governanceStatus": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GovernanceStatus",
-            "rid": "ri.StatutoryFiling.governanceStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "runId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "RunId",
-            "rid": "ri.StatutoryFiling.runId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "status": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Status",
-            "rid": "ri.StatutoryFiling.status",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "submittedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "SubmittedAt",
-            "rid": "ri.StatutoryFiling.submittedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "updatedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "UpdatedAt",
-            "rid": "ri.StatutoryFiling.updatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "validationDigest": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ValidationDigest",
-            "rid": "ri.StatutoryFiling.validationDigest",
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
             "status": {
               "type": "active"
             },
@@ -1993,197 +1614,56 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.StatutoryFiling",
+        "rid": "ri.gov.RepositoryAnchor",
         "status": "ACTIVE",
-        "titleProperty": "filingId"
+        "titleProperty": "repoId"
       },
       "sharedPropertyTypeMapping": {}
     },
-    "WithholdingRecord": {
+    "oac.BunruiTaikeiScheme": {
       "implementsInterfaces": [],
-      "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
-          "actionTypes": {},
-          "links": {},
-          "properties": {},
-          "propertiesV2": {}
-        }
-      },
+      "implementsInterfaces2": {},
       "linkTypes": [
         {
-          "apiName": "payrollRun",
-          "cardinality": "ONE",
-          "displayName": "payrollRun",
-          "foreignKeyPropertyApiName": "runId",
-          "linkTypeRid": "ri.PayrollRun.payroll-run-withholdings.WithholdingRecord",
-          "objectTypeApiName": "PayrollRun",
+          "apiName": "isic7830SchemeItems",
+          "cardinality": "MANY",
+          "displayName": "isic7830SchemeItems",
+          "linkTypeRid": "ri.oac.BunruiTaikeiScheme.isic7830-to-canonical-parent.Isic7830SchemeEntry",
+          "objectTypeApiName": "Isic7830SchemeEntry",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "WithholdingRecord",
+        "apiName": "oac.BunruiTaikeiScheme",
         "datasources": [],
-        "description": "A single tax withholding line item computed during a payroll run, gated by the tax-withholding-calculation-gate policy.",
-        "displayName": "Withholding Record",
+        "displayName": "Bunrui Taikei Scheme",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "withholdingId",
+        "primaryKey": "schemeId",
         "properties": {
-          "amount": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "Amount",
-            "rid": "ri.WithholdingRecord.amount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "computedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "ComputedAt",
-            "rid": "ri.WithholdingRecord.computedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "createdAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "CreatedAt",
-            "rid": "ri.WithholdingRecord.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "egressPermitted": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "EgressPermitted",
-            "rid": "ri.WithholdingRecord.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "executionMode": {
+          "canonicalCode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ExecutionMode",
-            "rid": "ri.WithholdingRecord.executionMode",
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.BunruiTaikeiScheme.canonicalCode",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "gatePassed": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "GatePassed",
-            "rid": "ri.WithholdingRecord.gatePassed",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "governanceStatus": {
+          "schemeId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "GovernanceStatus",
-            "rid": "ri.WithholdingRecord.governanceStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "rate": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "Rate",
-            "rid": "ri.WithholdingRecord.rate",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "runId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "RunId",
-            "rid": "ri.WithholdingRecord.runId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "taxType": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "TaxType",
-            "rid": "ri.WithholdingRecord.taxType",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "updatedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "UpdatedAt",
-            "rid": "ri.WithholdingRecord.updatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "validationDigest": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ValidationDigest",
-            "rid": "ri.WithholdingRecord.validationDigest",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "withholdingId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "WithholdingId",
-            "rid": "ri.WithholdingRecord.withholdingId",
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.BunruiTaikeiScheme.schemeId",
             "status": {
               "type": "active"
             },
@@ -2191,59 +1671,55 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.WithholdingRecord",
+        "rid": "ri.oac.BunruiTaikeiScheme",
         "status": "ACTIVE",
-        "titleProperty": "withholdingId"
+        "titleProperty": "schemeId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiCloudItonamiIsic7830",
-    "description": "Ontology for ISIC Rev.4 7830 payroll processing and administration-as-a-service, covering payroll runs, statutory filings, withholding calculations, and governed disclosure between the employer and th",
-    "displayName": "Governed Payroll Processing & Administration",
+    "description": "ISIC-7830: cloud-itonami-isic-7830",
+    "displayName": "ISIC-7830 Canonical Taxonomy",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-783-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "True only when a reviewed egress rule allowed external traffic (Green-Cross default is egress-off).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "VALIDATE_ONLY or VALIDATE_AND_EXECUTE.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Governance status label of the artifact.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 of the last VALIDATE_ONLY result.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

@@ -1,6 +1,6 @@
-export { AuditLedgerEntry } from './objects/AuditLedgerEntry.js';
-export { EmployerEntity } from './objects/EmployerEntity.js';
-export { GovernedDisclosure } from './objects/GovernedDisclosure.js';
-export { PayrollRun } from './objects/PayrollRun.js';
-export { StatutoryFiling } from './objects/StatutoryFiling.js';
-export { WithholdingRecord } from './objects/WithholdingRecord.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isic7830ConceptNode } from './objects/Isic7830ConceptNode.js';
+export { Isic7830CrosswalkEdge } from './objects/Isic7830CrosswalkEdge.js';
+export { Isic7830Receipt } from './objects/Isic7830Receipt.js';
+export { Isic7830SchemeEntry } from './objects/Isic7830SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';

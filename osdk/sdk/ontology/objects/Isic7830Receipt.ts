@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PayrollRun } from './PayrollRun.js';
+import type { Isic7830SchemeEntry } from './Isic7830SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,39 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace WithholdingRecord {
+export namespace Isic7830Receipt {
   export type PropertyKeys =
-    | 'amount'
-    | 'computedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
-    | 'gatePassed'
     | 'governanceStatus'
-    | 'rate'
-    | 'runId'
-    | 'taxType'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'withholdingId';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly payrollRun: $SingleLinkAccessor<PayrollRun>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic7830SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'Amount'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly amount: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ComputedAt'
-     */
-    readonly computedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -69,33 +64,45 @@ export namespace WithholdingRecord {
     /**
      *   property status: active
      *
-     *   display name: 'GatePassed'
-     */
-    readonly gatePassed: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Rate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly rate: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RunId'
+     *   display name: 'ReceiptId'
      */
-    readonly runId: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'TaxType'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly taxType: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -111,41 +118,41 @@ export namespace WithholdingRecord {
     /**
      *   property status: active
      *
-     *   display name: 'WithholdingId'
+     *   display name: 'VerifiedAt'
      */
-    readonly withholdingId: $PropType['string'];
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<WithholdingRecord, WithholdingRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic7830Receipt, Isic7830Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof WithholdingRecord.Props = keyof WithholdingRecord.Props,
-  > = $Osdk.Instance<WithholdingRecord, OPTIONS, K>;
+    K extends keyof Isic7830Receipt.Props = keyof Isic7830Receipt.Props,
+  > = $Osdk.Instance<Isic7830Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof WithholdingRecord.Props = keyof WithholdingRecord.Props,
+    K extends keyof Isic7830Receipt.Props = keyof Isic7830Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface WithholdingRecord extends $ObjectTypeDefinition {
+export interface Isic7830Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'WithholdingRecord';
-  primaryKeyApiName: 'withholdingId';
+  apiName: 'Isic7830Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: WithholdingRecord.ObjectSet;
-    props: WithholdingRecord.Props;
-    linksType: WithholdingRecord.Links;
-    strictProps: WithholdingRecord.StrictProps;
-    requiredProps: 'withholdingId';
-    apiName: 'WithholdingRecord';
-    description: 'A single tax withholding line item computed during a payroll run, gated by the tax-withholding-calculation-gate policy.';
-    displayName: 'Withholding Record';
+    objectSet: Isic7830Receipt.ObjectSet;
+    props: Isic7830Receipt.Props;
+    linksType: Isic7830Receipt.Links;
+    strictProps: Isic7830Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic7830Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-7830.';
+    displayName: 'ISIC-7830 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,30 +160,24 @@ export interface WithholdingRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      payrollRun: $ObjectMetadata.Link<PayrollRun, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic7830SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'withholdingId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'Amount'
+       *   display name: 'CanonicalTargetId'
        */
-      amount: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ComputedAt'
-       */
-      computedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,33 +199,45 @@ export interface WithholdingRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GatePassed'
-       */
-      gatePassed: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Rate'
+       *   display name: 'OntologyVerificationState'
        */
-      rate: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RunId'
+       *   display name: 'ReceiptId'
        */
-      runId: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TaxType'
+       *   display name: 'RepositoryAnchorId'
        */
-      taxType: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -240,25 +253,25 @@ export interface WithholdingRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'WithholdingId'
+       *   display name: 'VerifiedAt'
        */
-      withholdingId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.WithholdingRecord';
+    rid: 'ri.Isic7830Receipt';
     status: 'ACTIVE';
-    titleProperty: 'withholdingId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const WithholdingRecord = {
+export const Isic7830Receipt = {
   type: 'object',
-  apiName: 'WithholdingRecord',
+  apiName: 'Isic7830Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'withholdingId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.WithholdingRecord',
+    rid: 'ri.Isic7830Receipt',
   },
-} satisfies WithholdingRecord & { internalDoNotUseMetadata: { rid: string } } as WithholdingRecord;
+} satisfies Isic7830Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic7830Receipt;
