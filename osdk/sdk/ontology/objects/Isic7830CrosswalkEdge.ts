@@ -1,10 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { EmployerEntity } from './EmployerEntity.js';
-import type { WithholdingRecord } from './WithholdingRecord.js';
-import type { StatutoryFiling } from './StatutoryFiling.js';
-import type { AuditLedgerEntry } from './AuditLedgerEntry.js';
+import type { Isic7830ConceptNode } from './Isic7830ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,30 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace PayrollRun {
+export namespace Isic7830CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'employerId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'grossTotal'
-    | 'netTotal'
-    | 'periodEnd'
-    | 'periodStart'
-    | 'runId'
-    | 'status'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly auditLedgerEntries: AuditLedgerEntry.ObjectSet;
-    readonly employer: $SingleLinkAccessor<EmployerEntity>;
-    readonly statutoryFilings: StatutoryFiling.ObjectSet;
-    readonly withholdingRecords: WithholdingRecord.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic7830ConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -51,15 +58,15 @@ export namespace PayrollRun {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EmployerId'
+     *   display name: 'EgressPermitted'
      */
-    readonly employerId: $PropType['string'] | undefined;
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -75,39 +82,33 @@ export namespace PayrollRun {
     /**
      *   property status: active
      *
-     *   display name: 'GrossTotal'
+     *   display name: 'MappingRelation'
      */
-    readonly grossTotal: $PropType['double'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'NetTotal'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly netTotal: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PeriodEnd'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly periodEnd: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PeriodStart'
+     *   display name: 'TargetConceptCode'
      */
-    readonly periodStart: $PropType['timestamp'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RunId'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly runId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'Status'
-     */
-    readonly status: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -123,35 +124,35 @@ export namespace PayrollRun {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<PayrollRun, PayrollRun.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic7830CrosswalkEdge, Isic7830CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PayrollRun.Props = keyof PayrollRun.Props,
-  > = $Osdk.Instance<PayrollRun, OPTIONS, K>;
+    K extends keyof Isic7830CrosswalkEdge.Props = keyof Isic7830CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic7830CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PayrollRun.Props = keyof PayrollRun.Props,
+    K extends keyof Isic7830CrosswalkEdge.Props = keyof Isic7830CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface PayrollRun extends $ObjectTypeDefinition {
+export interface Isic7830CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'PayrollRun';
-  primaryKeyApiName: 'runId';
+  apiName: 'Isic7830CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: PayrollRun.ObjectSet;
-    props: PayrollRun.Props;
-    linksType: PayrollRun.Links;
-    strictProps: PayrollRun.StrictProps;
-    requiredProps: 'runId';
-    apiName: 'PayrollRun';
-    description: 'A single payroll processing cycle (gross → withholding → net) executed by the payroll processor for a given period.';
-    displayName: 'Payroll Run';
+    objectSet: Isic7830CrosswalkEdge.ObjectSet;
+    props: Isic7830CrosswalkEdge.Props;
+    linksType: Isic7830CrosswalkEdge.Links;
+    strictProps: Isic7830CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic7830CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-7830 concepts to external registries.';
+    displayName: 'ISIC-7830 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -159,21 +160,30 @@ export interface PayrollRun extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      auditLedgerEntries: $ObjectMetadata.Link<AuditLedgerEntry, true>;
-      employer: $ObjectMetadata.Link<EmployerEntity, false>;
-      statutoryFilings: $ObjectMetadata.Link<StatutoryFiling, true>;
-      withholdingRecords: $ObjectMetadata.Link<WithholdingRecord, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic7830ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'runId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -183,15 +193,15 @@ export interface PayrollRun extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EmployerId'
+       *   display name: 'EgressPermitted'
        */
-      employerId: $PropertyDef<'string', 'nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,39 +217,33 @@ export interface PayrollRun extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GrossTotal'
+       *   display name: 'MappingRelation'
        */
-      grossTotal: $PropertyDef<'double', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'NetTotal'
+       *   display name: 'OntologyVerificationState'
        */
-      netTotal: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PeriodEnd'
+       *   display name: 'RepositoryAnchorId'
        */
-      periodEnd: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PeriodStart'
+       *   display name: 'TargetConceptCode'
        */
-      periodStart: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RunId'
+       *   display name: 'TargetSchemeCode'
        */
-      runId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Status'
-       */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -253,21 +257,21 @@ export interface PayrollRun extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.PayrollRun';
+    rid: 'ri.Isic7830CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'runId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const PayrollRun = {
+export const Isic7830CrosswalkEdge = {
   type: 'object',
-  apiName: 'PayrollRun',
+  apiName: 'Isic7830CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'runId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.PayrollRun',
+    rid: 'ri.Isic7830CrosswalkEdge',
   },
-} satisfies PayrollRun & { internalDoNotUseMetadata: { rid: string } } as PayrollRun;
+} satisfies Isic7830CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic7830CrosswalkEdge;
